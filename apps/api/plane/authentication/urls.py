@@ -44,6 +44,10 @@ from .views import (
     GiteaOauthInitiateEndpoint,
     GiteaCallbackSpaceEndpoint,
     GiteaOauthInitiateSpaceEndpoint,
+    AzureEntraIDCallbackEndpoint,
+    AzureEntraIDOauthInitiateEndpoint,
+    AzureEntraIDCallbackSpaceEndpoint,
+    AzureEntraIDOauthInitiateSpaceEndpoint,
 )
 
 urlpatterns = [
@@ -149,5 +153,18 @@ urlpatterns = [
         "spaces/gitea/callback/",
         GiteaCallbackSpaceEndpoint.as_view(),
         name="space-gitea-callback",
+    ),
+    ## Azure Entra ID Oauth
+    path("azure-entra-id/", AzureEntraIDOauthInitiateEndpoint.as_view(), name="azure-entra-id-initiate"),
+    path("azure-entra-id/callback/", AzureEntraIDCallbackEndpoint.as_view(), name="azure-entra-id-callback"),
+    path(
+        "spaces/azure-entra-id/",
+        AzureEntraIDOauthInitiateSpaceEndpoint.as_view(),
+        name="space-azure-entra-id-initiate",
+    ),
+    path(
+        "spaces/azure-entra-id/callback/",
+        AzureEntraIDCallbackSpaceEndpoint.as_view(),
+        name="space-azure-entra-id-callback",
     ),
 ]
